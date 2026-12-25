@@ -1408,7 +1408,8 @@
         "github": [
           "https://github.com/FIT-IUG/human-systems-3d-models"
         ]
-      }
+      },
+      "provisionalYear": "2023"
     },
     {
       "id": "repo-fit-bot-android",
@@ -1419,7 +1420,8 @@
         "github": [
           "https://github.com/FIT-IUG/fit-bot-android"
         ]
-      }
+      },
+      "provisionalYear": "2019"
     },
     {
       "id": "repo-webchatbot",
@@ -1430,7 +1432,8 @@
         "github": [
           "https://github.com/FIT-IUG/webchatbot"
         ]
-      }
+      },
+      "provisionalYear": "2019"
     },
     {
       "id": "repo-anamil-natiqa",
@@ -1441,7 +1444,8 @@
         "github": [
           "https://github.com/FIT-IUG/anamil-natiqa"
         ]
-      }
+      },
+      "provisionalYear": "2022"
     },
     {
       "id": "repo-qar",
@@ -1452,7 +1456,8 @@
         "github": [
           "https://github.com/FIT-IUG/QAR"
         ]
-      }
+      },
+      "provisionalYear": "2023"
     },
     {
       "id": "repo-fit-bot-aiml",
@@ -1463,7 +1468,8 @@
         "github": [
           "https://github.com/FIT-IUG/fit-bot-aiml"
         ]
-      }
+      },
+      "provisionalYear": "2019"
     },
     {
       "id": "repo-examdb",
@@ -1474,7 +1480,8 @@
         "github": [
           "https://github.com/FIT-IUG/examdb"
         ]
-      }
+      },
+      "provisionalYear": "2019"
     },
     {
       "id": "repo-grad-sys-web",
@@ -1485,7 +1492,8 @@
         "github": [
           "https://github.com/FIT-IUG/grad-sys-web"
         ]
-      }
+      },
+      "provisionalYear": "2023"
     },
     {
       "id": "repo-grad-sys-android",
@@ -1496,7 +1504,8 @@
         "github": [
           "https://github.com/FIT-IUG/grad-sys-android"
         ]
-      }
+      },
+      "provisionalYear": "2020"
     },
     {
       "id": "repo-grad-sys-ios",
@@ -1507,7 +1516,8 @@
         "github": [
           "https://github.com/FIT-IUG/grad-sys-ios"
         ]
-      }
+      },
+      "provisionalYear": "2020"
     },
     {
       "id": "repo-quranapp",
@@ -1518,7 +1528,8 @@
         "github": [
           "https://github.com/FIT-IUG/QuranApp"
         ]
-      }
+      },
+      "provisionalYear": "2023"
     },
     {
       "id": "repo-gym-management-system",
@@ -1529,7 +1540,8 @@
         "github": [
           "https://github.com/FIT-IUG/Gym-Managment-System"
         ]
-      }
+      },
+      "provisionalYear": "2023"
     },
     {
       "id": "repo-cv-shortlist-assistant",
@@ -1540,7 +1552,8 @@
         "github": [
           "https://github.com/FIT-IUG/cv-shortlist-assistant"
         ]
-      }
+      },
+      "provisionalYear": "2025"
     }
   ]
 }
