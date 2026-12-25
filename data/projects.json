@@ -1,6 +1,6 @@
 {
   "meta": {
-    "projectCount": 140
+    "projectCount": 153
   },
   "projects": [
     {
@@ -1396,6 +1396,149 @@
       "links": {
         "youtube": [
           "https://www.youtube.com/watch?v=bDIs9BRyaqg"
+        ]
+      }
+    },
+    {
+      "id": "repo-human-systems-3d-models",
+      "title": "Human Systems 3D Models",
+      "abstract": "Human anatomy systems 3D models",
+      "language": "en",
+      "links": {
+        "github": [
+          "https://github.com/FIT-IUG/human-systems-3d-models"
+        ]
+      }
+    },
+    {
+      "id": "repo-fit-bot-android",
+      "title": "FIT Bot Android App",
+      "abstract": "A chat bot for FIT (Android App)",
+      "language": "en",
+      "links": {
+        "github": [
+          "https://github.com/FIT-IUG/fit-bot-android"
+        ]
+      }
+    },
+    {
+      "id": "repo-webchatbot",
+      "title": "Web Chatbot",
+      "abstract": "Web-based chat-bot",
+      "language": "en",
+      "links": {
+        "github": [
+          "https://github.com/FIT-IUG/webchatbot"
+        ]
+      }
+    },
+    {
+      "id": "repo-anamil-natiqa",
+      "title": "Anamil Natiqa",
+      "abstract": "Memory match game to learn Arabic sign writing",
+      "language": "en",
+      "links": {
+        "github": [
+          "https://github.com/FIT-IUG/anamil-natiqa"
+        ]
+      }
+    },
+    {
+      "id": "repo-qar",
+      "title": "QAR: Quick Attendance Registration",
+      "abstract": "Quick Attendance registration system using NFC technology",
+      "language": "en",
+      "links": {
+        "github": [
+          "https://github.com/FIT-IUG/QAR"
+        ]
+      }
+    },
+    {
+      "id": "repo-fit-bot-aiml",
+      "title": "FIT Bot AIML",
+      "abstract": "AIML file for FIT chatbot",
+      "language": "en",
+      "links": {
+        "github": [
+          "https://github.com/FIT-IUG/fit-bot-aiml"
+        ]
+      }
+    },
+    {
+      "id": "repo-examdb",
+      "title": "Exam Database CMS",
+      "abstract": "Exam database CMS system",
+      "language": "en",
+      "links": {
+        "github": [
+          "https://github.com/FIT-IUG/examdb"
+        ]
+      }
+    },
+    {
+      "id": "repo-grad-sys-web",
+      "title": "Graduation Project Tracking System Web",
+      "abstract": "Graduation Project Tracking system",
+      "language": "en",
+      "links": {
+        "github": [
+          "https://github.com/FIT-IUG/grad-sys-web"
+        ]
+      }
+    },
+    {
+      "id": "repo-grad-sys-android",
+      "title": "Graduation Tracking System Android",
+      "abstract": "Graduation Tracking System Android",
+      "language": "en",
+      "links": {
+        "github": [
+          "https://github.com/FIT-IUG/grad-sys-android"
+        ]
+      }
+    },
+    {
+      "id": "repo-grad-sys-ios",
+      "title": "Graduation Tracking System iOS",
+      "abstract": "Graduation Tracking System iOS",
+      "language": "en",
+      "links": {
+        "github": [
+          "https://github.com/FIT-IUG/grad-sys-ios"
+        ]
+      }
+    },
+    {
+      "id": "repo-quranapp",
+      "title": "QuranApp",
+      "abstract": "QuranApp",
+      "language": "en",
+      "links": {
+        "github": [
+          "https://github.com/FIT-IUG/QuranApp"
+        ]
+      }
+    },
+    {
+      "id": "repo-gym-management-system",
+      "title": "Gym Management System",
+      "abstract": "Gym Managment System",
+      "language": "en",
+      "links": {
+        "github": [
+          "https://github.com/FIT-IUG/Gym-Managment-System"
+        ]
+      }
+    },
+    {
+      "id": "repo-cv-shortlist-assistant",
+      "title": "CV Shortlist Assistant",
+      "abstract": "CV shortlist assistant",
+      "language": "en",
+      "links": {
+        "github": [
+          "https://github.com/FIT-IUG/cv-shortlist-assistant"
         ]
       }
     }

@@ -191,7 +191,7 @@ h1 {
   overflow-wrap: anywhere;
 }
 
-.project-card .title-ar {
+.project-card .project-title {
   margin-bottom: 0.65rem;
   font-size: 1.08rem;
 }
@@ -199,6 +199,11 @@ h1 {
 .text-ar {
   direction: rtl;
   text-align: right;
+}
+
+.text-en {
+  direction: ltr;
+  text-align: left;
 }
 
 .record-id {

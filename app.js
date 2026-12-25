@@ -54,7 +54,7 @@ function normalizeText(value) {
 }
 
 function projectText(project) {
-  return [project.titleAr, project.abstractAr].join(" ");
+  return [projectTitle(project), projectDescription(project)].join(" ");
 }
 
 function tokens(value) {
@@ -70,7 +70,7 @@ function updateCatalogMeta() {
 }
 
 function titleTerms(project) {
-  return tokens(project.titleAr ?? "");
+  return tokens(projectTitle(project));
 }
 
 function buildRelatedIndex() {
@@ -113,7 +113,11 @@ function buildRelatedIndex() {
 }
 
 function projectTitle(project) {
-  return project.titleAr || project.id;
+  return project.titleAr || project.title || project.id;
+}
+
+function projectDescription(project) {
+  return project.abstractAr || project.abstract || "";
 }
 
 function projectLinksMarkup(project) {
@@ -197,19 +201,24 @@ function reviewMarkup(project) {
 }
 
 function cardMarkup(project) {
-  const titleAr = project.titleAr
-    ? `<h3 class="title-ar text-ar" lang="ar" dir="rtl">${escapeHtml(project.titleAr)}</h3>`
+  const language = project.language === "en" ? "en" : "ar";
+  const direction = language === "en" ? "ltr" : "rtl";
+  const textClass = language === "en" ? "text-en" : "text-ar";
+  const title = projectTitle(project);
+  const abstract = projectDescription(project);
+  const titleMarkup = title
+    ? `<h3 class="project-title ${textClass}" lang="${language}" dir="${direction}">${escapeHtml(title)}</h3>`
     : "";
-  const abstractAr = project.abstractAr
-    ? `<details><summary class="text-ar" lang="ar" dir="rtl">${escapeHtml(t("abstractLabel"))}</summary><p class="abstract-text text-ar" lang="ar" dir="rtl">${escapeHtml(project.abstractAr)}</p></details>`
+  const abstractMarkup = abstract
+    ? `<details><summary class="text-ar" lang="ar" dir="rtl">${escapeHtml(t("abstractLabel"))}</summary><p class="abstract-text ${textClass}" lang="${language}" dir="${direction}">${escapeHtml(abstract)}</p></details>`
     : "";
   const year = projectYear(project);
   return `<article class="project-card" id="${escapeHtml(project.id)}">
     <div class="badges">
       ${year ? `<span class="badge">${escapeHtml(year)}</span>` : ""}
     </div>
-    ${titleAr}
-    <div class="abstracts">${abstractAr}</div>
+    ${titleMarkup}
+    <div class="abstracts">${abstractMarkup}</div>
     ${projectLinksMarkup(project)}
     ${reviewMarkup(project)}
     <details class="related">
