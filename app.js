@@ -1,6 +1,6 @@
 const translations = {
   pageTitle: "مشاريع التخرج",
-  summary: "{records} مشروع · دُمج {merged} سجل مكرر · {review} بحاجة إلى مراجعة",
+  summary: "{records} مشروع",
   resultsCount: "عرض {shown} من أصل {total} مشروع",
   noResults: "لم يتم العثور على مشاريع",
   abstractLabel: "ملخص المشروع",
@@ -29,7 +29,6 @@ const loadMore = document.querySelector("#load-more");
 const catalogSummary = document.querySelector("#catalog-summary");
 
 let projects = [];
-let meta = {};
 let visibleCount = pageSize;
 let relatedCache = new Map();
 
@@ -67,11 +66,7 @@ function tokens(value) {
 
 function updateCatalogMeta() {
   if (!projects.length) return;
-  catalogSummary.textContent = t("summary", {
-    records: projects.length,
-    merged: meta.duplicateRecordsConsolidated,
-    review: meta.reviewQueueCount
-  });
+  catalogSummary.textContent = t("summary", { records: projects.length });
 }
 
 function titleTerms(project) {
@@ -266,9 +261,8 @@ async function loadCatalog() {
       if (!response.ok) throw new Error(`Catalog request failed with status ${response.status}`);
       data = await response.json();
     }
-    if (!Array.isArray(data.projects) || !data.meta) throw new Error("Catalog JSON is missing its metadata or records array");
+    if (!Array.isArray(data.projects)) throw new Error("Catalog JSON is missing its records array");
     projects = data.projects;
-    meta = data.meta;
     buildRelatedIndex();
     updateCatalogMeta();
     render();
