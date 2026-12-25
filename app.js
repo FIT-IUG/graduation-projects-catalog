@@ -166,8 +166,8 @@ function projectSortYear(project) {
     ? project.provisionalYears
     : project.provisionalYear ? [project.provisionalYear] : [];
   return years.reduce((latest, year) => {
-    const numericYear = Number(year);
-    return Number.isFinite(numericYear) ? Math.max(latest, numericYear) : latest;
+    const numericYears = String(year).match(/\d{4}/g) ?? [];
+    return numericYears.reduce((maximum, value) => Math.max(maximum, Number(value)), latest);
   }, 0);
 }
 
