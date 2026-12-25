@@ -4,6 +4,9 @@ const translations = {
   resultsCount: "عرض {shown} من أصل {total} مشروع",
   noResults: "لم يتم العثور على مشاريع",
   abstractLabel: "ملخص المشروع",
+  linksLabel: "روابط المشروع",
+  githubLink: "المستودع على GitHub",
+  youtubeLink: "الفيديو على YouTube",
   reviewTitle: "ملاحظات المراجعة",
   reviewReason: "تختلف نسخ الملخص وتحتاج إلى مقارنة.",
   reviewYearConflict: "تختلف سنوات تواريخ التقديم؛ السنة الأكاديمية غير موثقة.",
@@ -118,6 +121,31 @@ function projectTitle(project) {
   return project.titleAr || project.id;
 }
 
+function projectLinksMarkup(project) {
+  const labels = {
+    github: t("githubLink"),
+    youtube: t("youtubeLink")
+  };
+  const links = Object.entries(labels).flatMap(([platform, label]) => {
+    const values = Array.isArray(project.links?.[platform]) ? project.links[platform] : [];
+    return values.flatMap((value) => {
+      let url;
+      try {
+        url = new URL(value);
+      } catch {
+        return [];
+      }
+      const allowedHosts = platform === "github" ? ["github.com"] : ["www.youtube.com"];
+      if (url.protocol !== "https:" || url.username || url.password || !allowedHosts.includes(url.hostname.toLowerCase())) {
+        return [];
+      }
+      return [`<a class="project-link" href="${escapeHtml(url.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`];
+    });
+  });
+  if (!links.length) return "";
+  return `<div class="project-links" aria-label="${escapeHtml(t("linksLabel"))}">${links.join("")}</div>`;
+}
+
 function relatedMarkup(project) {
   const index = projects.indexOf(project);
   const related = relatedCache.get(index) ?? [];
@@ -177,6 +205,7 @@ function cardMarkup(project) {
     </div>
     ${titleAr}
     <div class="abstracts">${abstractAr}</div>
+    ${projectLinksMarkup(project)}
     ${reviewMarkup(project)}
     <details class="related">
       <summary>${escapeHtml(t("relatedTitle"))}</summary>
