@@ -161,6 +161,16 @@ function projectYear(project) {
   return years.join(", ");
 }
 
+function projectSortYear(project) {
+  const years = project.provisionalYears?.length
+    ? project.provisionalYears
+    : project.provisionalYear ? [project.provisionalYear] : [];
+  return years.reduce((latest, year) => {
+    const numericYear = Number(year);
+    return Number.isFinite(numericYear) ? Math.max(latest, numericYear) : latest;
+  }, 0);
+}
+
 function reviewReasonText(reason) {
   const key = {
     "abstract-versions-differ": "reviewReason",
@@ -262,7 +272,9 @@ async function loadCatalog() {
       data = await response.json();
     }
     if (!Array.isArray(data.projects)) throw new Error("Catalog JSON is missing its records array");
-    projects = data.projects;
+    projects = [...data.projects].sort((a, b) =>
+      projectSortYear(b) - projectSortYear(a) || String(a.id).localeCompare(String(b.id))
+    );
     buildRelatedIndex();
     updateCatalogMeta();
     render();
