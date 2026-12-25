@@ -299,6 +299,13 @@ h1 {
   background: #edf4ff;
 }
 
+.organization-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
 .related {
   margin-top: 0.55rem;
 }

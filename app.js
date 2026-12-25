@@ -1,6 +1,6 @@
 const translations = {
   pageTitle: "مشاريع التخرج",
-  summary: "{records} مشروع",
+  summary: "عدد المشاريع المفهرسة: {records}",
   resultsCount: "عرض {shown} من أصل {total} مشروع",
   noResults: "لم يتم العثور على مشاريع",
   abstractLabel: "ملخص المشروع",
@@ -66,7 +66,7 @@ function tokens(value) {
 
 function updateCatalogMeta() {
   if (!projects.length) return;
-  catalogSummary.textContent = t("summary", { records: projects.length });
+  catalogSummary.textContent = t("summary", { records: new Set(projects.map((project) => project.id)).size });
 }
 
 function titleTerms(project) {
